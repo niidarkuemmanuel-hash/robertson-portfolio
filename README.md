@@ -1,70 +1,53 @@
-# Robertson Portfolio
+# Emmanuel Robertson — Portfolio Redesign
 
-## Folder structure
+A lightweight, responsive portfolio built with HTML, CSS and vanilla JavaScript.
 
-```
-robertson-portfolio/
-│
-├── index.html          ← All your page content (structure)
-├── css/
-│   └── style.css       ← All styling (colors, layout, fonts)
-├── js/
-│   └── main.js         ← Animations, form logic, nav highlight
+## Run locally
+
+1. Extract this folder.
+2. Open `index.html` in a browser, or use VS Code Live Server.
+3. No package installation or build step is required.
+
+## Project structure
+
+```text
+robertson-portfolio-redesign/
+├── index.html
+├── css/style.css
+├── js/main.js
 └── images/
-    ├── profile.jpg     ← Your profile/headshot photo (400x400px)
-    ├── project1.jpg    ← Portfolio project 1 (800x600px)
-    ├── project2.jpg    ← Portfolio project 2 (800x600px)
-    ├── project3.jpg    ← Portfolio project 3 (800x600px)
-    └── project4.jpg    ← Portfolio project 4 (800x600px)
 ```
 
----
+## Included improvements
 
-## How to run it
+- Editorial / modern-tech visual direction.
+- Responsive mobile navigation.
+- Dedicated Analytics, Design and Development sections.
+- Filterable project gallery and accessible image lightbox.
+- Experience and education timeline.
+- SEO and social preview metadata.
+- Reduced-motion support and keyboard-friendly controls.
+- Netlify Forms markup for the contact form.
+- Optimised original image assets.
 
-1. Open the `robertson-portfolio` folder in VS Code
-2. Install the **Live Server** extension (by Ritwick Dey)
-3. Right-click `index.html` → **Open with Live Server**
-4. The site opens at `http://localhost:5500`
+## Contact form setup
 
----
+The contact form uses Netlify Forms (`data-netlify="true"`). It will accept submissions after deployment to Netlify when form detection is enabled. After the first deployment, check **Netlify → Forms** to confirm that `portfolio-contact` has been detected. Submit a test enquiry before relying on it. The form is not an email service when the page is opened directly from your computer.
 
-## How to customize
+## Before publishing
 
-### Change your name / title
-Open `index.html` and search for "Robertson" to update your name.
+- Confirm the project descriptions and experience dates.
+- Verify the Retail Intelligence live dashboard, report and notebook links before publishing.
+- Add a real Fiverr URL if you want it listed; the old placeholder link has been removed.
+- Review the profile photo crop on desktop and mobile.
+- Test the Netlify form after deployment.
 
-### Change the accent color
-Open `css/style.css` and find line:
-```css
---accent: #4d9fff;
-```
-Replace `#4d9fff` with any color you like. It updates everywhere.
+## Deploy
 
-### Add your profile photo
-- Save your photo as `images/profile.jpg`
-- Recommended: 400×400px, square crop, JPG or PNG
+Upload this folder to Netlify or connect your GitHub repository. Keep the existing live site unchanged until the redesigned version has been reviewed and tested. For a safe rollout, deploy this as a Netlify deploy preview or a separate draft site first.
 
-### Add portfolio project images
-- Save images to the `images/` folder as `project1.jpg`, `project2.jpg`, etc.
-- Or change the `src` attribute in `index.html` to match your filenames
-- Recommended: 800×600px, JPG or PNG
-- Update the project title and description in the `.portfolio-overlay` divs
+## Retail Intelligence integration
+The previous dashboard placeholder is replaced by a completed synthetic-data case study, actual screenshots and external links. No build step is required.
 
-### Update your contact links
-In `index.html`, search for `yourname@gmail.com`, `yourprofile`, `yourusername`
-and replace them with your real email and social/freelance profile URLs.
-
-### Connect the contact form to actually send emails
-In `js/main.js`, scroll to the **TODO** comment and follow the
-Formspree instructions to make the form send real emails for free.
-
----
-
-## Hosting (free options)
-
-| Service | How |
-|---------|-----|
-| **Netlify** | Drag the whole folder to netlify.com/drop |
-| **GitHub Pages** | Push to a GitHub repo, enable Pages in Settings |
-| **Vercel** | Connect your GitHub repo at vercel.com |
+## CV
+The public PDF CV is in `documents/Emmanuel_Robertson_CV.pdf`. The hero and navigation link to this file.
