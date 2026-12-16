@@ -1,53 +1,26 @@
-# Emmanuel Robertson — Portfolio Redesign
+# Emmanuel Robertson — Professional Portfolio
 
-A lightweight, responsive portfolio built with HTML, CSS and vanilla JavaScript.
+[Live portfolio](https://robertson-portfolio.netlify.app/) · Business Analytics, Graphic Design and Frontend Development.
 
-## Run locally
+A responsive static portfolio using HTML, CSS and vanilla JavaScript. No build or npm installation is required.
 
-1. Extract this folder.
-2. Open `index.html` in a browser, or use VS Code Live Server.
-3. No package installation or build step is required.
+## Selected work
+- [Retail Intelligence](projects/dashboard.html): synthetic Ghanaian retail analytics.
+- [Global Residential Investment Analysis](projects/global-residential-investment.html): collaborative academic case study.
+- Graphic design gallery, client website and explicitly labelled planned projects.
+- [Professional CV](documents/Emmanuel_Robertson_CV.pdf).
 
-## Project structure
+## Structure
+`index.html` is the homepage; `css/` and `js/` hold shared styles and interactions; `images/` and `documents/` hold original assets; `projects/` contains case studies; `scripts/` contains validation; `docs/` contains maintenance notes.
 
-```text
-robertson-portfolio-redesign/
-├── index.html
-├── css/style.css
-├── js/main.js
-└── images/
-```
+## Local preview
+From the repository root: `python3 -m http.server 8000`, then visit http://localhost:8000.
 
-## Included improvements
+## Validation
+Run `python3 scripts/validate.py` and `node --check js/main.js`. Test filters, mobile navigation, image viewer, CV and project links manually.
 
-- Editorial / modern-tech visual direction.
-- Responsive mobile navigation.
-- Dedicated Analytics, Design and Development sections.
-- Filterable project gallery and accessible image lightbox.
-- Experience and education timeline.
-- SEO and social preview metadata.
-- Reduced-motion support and keyboard-friendly controls.
-- Netlify Forms markup for the contact form.
-- Optimised original image assets.
+## Deployment
+The existing Netlify site can be deployed manually from the linked repository folder using `npx netlify-cli@17.38.1 deploy --dir=.` for a draft, then `npx netlify-cli@17.38.1 deploy --prod --dir=.` after review. Do not create a new site. Confirm the linked site before deployment. Netlify Forms detection must be enabled; test a real enquiry after deployment. Local previews cannot verify delivery.
 
-## Contact form setup
-
-The contact form uses Netlify Forms (`data-netlify="true"`). It will accept submissions after deployment to Netlify when form detection is enabled. After the first deployment, check **Netlify → Forms** to confirm that `portfolio-contact` has been detected. Submit a test enquiry before relying on it. The form is not an email service when the page is opened directly from your computer.
-
-## Before publishing
-
-- Confirm the project descriptions and experience dates.
-- Verify the Retail Intelligence live dashboard, report and notebook links before publishing.
-- Add a real Fiverr URL if you want it listed; the old placeholder link has been removed.
-- Review the profile photo crop on desktop and mobile.
-- Test the Netlify form after deployment.
-
-## Deploy
-
-Upload this folder to Netlify or connect your GitHub repository. Keep the existing live site unchanged until the redesigned version has been reviewed and tested. For a safe rollout, deploy this as a Netlify deploy preview or a separate draft site first.
-
-## Retail Intelligence integration
-The previous dashboard placeholder is replaced by a completed synthetic-data case study, actual screenshots and external links. No build step is required.
-
-## CV
-The public PDF CV is in `documents/Emmanuel_Robertson_CV.pdf`. The hero and navigation link to this file.
+## Maintenance
+Keep a single root website; see [maintenance notes](docs/maintenance.md). Existing artwork and CV are preserved. No blanket redistribution licence is granted for client artwork or academic group material.

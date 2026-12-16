@@ -25,6 +25,7 @@
 
   const filterButtons = document.querySelectorAll('.filter-btn');
   const projectCards = document.querySelectorAll('.project-card');
+  const filterStatus = document.getElementById('filter-status');
   filterButtons.forEach(button => {
     button.addEventListener('click', () => {
       const filter = button.dataset.filter;
@@ -36,6 +37,7 @@
       projectCards.forEach(card => {
         card.hidden = filter !== 'all' && card.dataset.category !== filter;
       });
+      if (filterStatus) filterStatus.textContent = `${[...projectCards].filter(card => !card.hidden).length} projects shown`;
     });
   });
 
@@ -57,7 +59,7 @@
   });
   closeButton?.addEventListener('click', () => dialog.close());
   dialog?.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-  dialog?.addEventListener('close', () => { if (dialogImage) dialogImage.src = ''; });
+  dialog?.addEventListener('close', () => { if (dialogImage) dialogImage.removeAttribute('src'); });
 
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
