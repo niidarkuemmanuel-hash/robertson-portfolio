@@ -20,7 +20,7 @@
     });
     menu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
     document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
-    window.addEventListener('resize', () => { if (window.innerWidth > 700) closeMenu(); });
+    window.addEventListener('resize', () => { if (window.innerWidth > (document.body.classList.contains("portfolio-v3") ? 900 : 700)) closeMenu(); });
   }
 
   const filterButtons = document.querySelectorAll('.filter-btn');
@@ -34,6 +34,8 @@
         item.classList.toggle('is-active', active);
         item.setAttribute('aria-pressed', String(active));
       });
+      const grid = document.getElementById('project-grid');
+      if (grid) grid.classList.toggle('is-filtered', filter !== 'all');
       projectCards.forEach(card => {
         card.hidden = filter !== 'all' && card.dataset.category !== filter;
       });
@@ -79,4 +81,66 @@
   }
   window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, {passive:true});
   update();
+})();
+
+// One-time scroll motion and lightweight progress indicator.
+(() => {
+  if (!window.matchMedia) return;
+  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (preference.matches) return;
+
+  if ('IntersectionObserver' in window) {
+    const targets = document.querySelectorAll(
+      '.intro-content, .section-heading, .expertise-card, .project-card, .timeline-item, .eda-case > h2, .eda-case > figure, .portfolio-proof > a, .service-card, .service-process > div, .contact-copy, .contact-details'
+    );
+    const observer = new IntersectionObserver(entries => {
+      let stagger = 0;
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        if (preference.matches) continue;
+        entry.target.style.setProperty('--motion-delay', Math.min(stagger++ * 90, 270) + 'ms');
+        entry.target.classList.add('motion-enter');
+      }
+    }, { threshold: 0.05 });
+    targets.forEach(target => observer.observe(target));
+  }
+
+  // This decorative line is hidden from assistive technology and disabled
+  // by CSS when reduced motion is requested. Updates are frame-throttled.
+  const progress = document.createElement('div');
+  progress.className = 'portfolio-scroll-progress';
+  progress.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(progress);
+  let queued = false;
+  function updateProgress() {
+    queued = false;
+    if (preference.matches) return;
+    const extent = document.documentElement.scrollHeight - window.innerHeight;
+    const fraction = extent > 0 ? Math.min(1, Math.max(0, window.scrollY / extent)) : 0;
+    progress.style.transform = 'scaleX(' + fraction + ')';
+  }
+  function scheduleProgress() {
+    if (!queued && !preference.matches) {
+      queued = true;
+      requestAnimationFrame(updateProgress);
+    }
+  }
+  window.addEventListener('scroll', scheduleProgress, { passive: true });
+  window.addEventListener('resize', scheduleProgress);
+  window.addEventListener('load', scheduleProgress, { once: true });
+  updateProgress();
+})();
+
+// Keep contact links useful without JS; enhance them by choosing a matching
+// enquiry category without replacing the visitor's message or submitting.
+(() => {
+  const field = document.getElementById('contact-service');
+  if (!field) return;
+  document.querySelectorAll('[data-enquiry]').forEach(link => {
+    link.addEventListener('click', () => {
+      const value = link.dataset.enquiry;
+      if ([...field.options].some(option => option.value === value)) field.value = value;
+    });
+  });
 })();

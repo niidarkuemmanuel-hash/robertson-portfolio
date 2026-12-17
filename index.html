@@ -19,7 +19,7 @@
 <meta property="og:image" content="https://robertson-portfolio.netlify.app/images/profile1.jpeg">
 <meta name="twitter:card" content="summary">
 </head>
-<body>
+<body class="portfolio-v3">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" id="top">
     <nav class="nav shell" aria-label="Main navigation">
@@ -28,7 +28,8 @@
       <div class="nav-menu" id="nav-menu">
         <a href="#about">About</a>
         <a href="#expertise">Expertise</a>
-        <a href="#work">Selected work</a>
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
         <a href="#experience">Experience</a>
         <a href="documents/Emmanuel_Robertson_CV.pdf" download>CV</a>
         <a class="nav-contact" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
@@ -40,7 +41,9 @@
     <section class="hero shell" id="home">
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-line"></span> BUSINESS ANALYTICS · DESIGN · DEVELOPMENT</p>
-        <h1>Analytical thinking.<br>Creative design.<br><span class="headline-accent">Digital solutions.</span></h1>
+        <h1 class="hero-headline"><span class="headline-line"><span>Analytical thinking.</span></span>
+          <span class="headline-line"><span>Creative design.</span></span>
+          <span class="headline-line"><span class="headline-accent">Digital solutions.</span></span></h1>
         <p class="hero-intro">I'm Emmanuel Robertson, a Business Analytics student, graphic designer and frontend developer passionate about combining data, creativity and technology to solve problems and build meaningful digital experiences.</p>
         <div class="hero-actions">
           <a class="button button-dark" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
@@ -59,6 +62,12 @@
       </div>
       <a class="scroll-cue" href="#about"><span class="scroll-line"></span> SCROLL TO EXPLORE</a>
     </section>
+
+    <div class="portfolio-proof shell" aria-label="Portfolio at a glance">
+      <a href="#work"><strong>3</strong><span>Completed analytics case studies</span></a>
+      <a href="https://redcarpetplaza.netlify.app/" target="_blank" rel="noopener noreferrer"><strong>1</strong><span>Live client website ↗</span></a>
+      <a href="#expertise"><strong>3</strong><span>Core areas of focus</span></a>
+    </div>
 
     <section class="intro-band" id="about">
       <div class="shell intro-grid">
@@ -108,7 +117,7 @@
       <div class="shell">
         <div class="section-heading work-heading">
           <div><p class="eyebrow"><span class="eyebrow-line"></span> A FEW THINGS I'VE WORKED ON</p><h2 class="section-title">Selected <span>work.</span></h2></div>
-          <p class="heading-note">A growing collection of completed design work, an academic analytics case study, web development and clearly labelled future projects.</p>
+          <p class="heading-note">Completed analytics case studies, client web development and original design work, alongside clearly labelled future projects.</p>
         </div>
         <div class="filter-row" role="group" aria-label="Filter projects">
           <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All work <span>18</span></button>
@@ -118,22 +127,26 @@
         </div>
         <p id="filter-status" class="sr-only" role="status" aria-live="polite"></p>
         <div class="project-grid" id="project-grid">
-          <article class="project-card project-card-wide" data-category="development">
+          <article class="project-card project-card-wide feature-card feature-wide" data-category="development">
             <a class="project-image project-image-landscape" href="https://redcarpetplaza.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit Red Carpet Plaza website">
               <img src="images/redcarpet-1.jpg" alt="Screenshot of the Red Carpet Plaza website homepage" loading="lazy" width="1433" height="820" decoding="async">
               <span class="image-visit">VISIT LIVE SITE ↗</span>
             </a>
             <div class="project-info"><div><span class="project-type">WEB DEVELOPMENT · CLIENT WEBSITE</span><h3>Red Carpet Plaza</h3><p>A business website for a carpet and flooring company, presenting its services and product work online.</p></div><a class="project-link" href="https://redcarpetplaza.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Open Red Carpet Plaza website">↗</a></div>
           </article>
-          <article class="project-card" data-category="analytics">
+          <article class="project-card feature-card feature-narrow" data-category="analytics">
             <a class="project-image project-image-landscape" href="projects/global-residential-investment.html" aria-label="Read the Global Residential Investment Analysis case study">
               <img src="images/residential-analysis.svg" alt="Global Residential Investment Analysis: holdout R squared comparison for Mumbai, Melbourne and Lagos" loading="lazy"><span class="image-visit">VIEW CASE STUDY ↗</span>
             </a>
             <div class="project-info"><div><span class="project-type">BUSINESS ANALYTICS · COMPLETED TEAM PROJECT · OMIS 308</span><h3>Global Residential Investment Analysis</h3><p>Compared housing markets in Melbourne, Mumbai and Lagos using regression and time-series models to inform a fictional $500m allocation.</p></div><a class="project-link" href="projects/global-residential-investment.html" aria-label="Open residential investment case study">↗</a></div>
           </article>
-          <article class="project-card" data-category="analytics">
+          <article class="project-card feature-card feature-narrow" data-category="analytics">
             <a class="project-image project-image-landscape retail-preview" href="projects/dashboard.html" aria-label="Read the Retail Intelligence case study"><img src="images/retail-dashboard-preview.webp" alt="Retail Intelligence dashboard showing six KPIs and monthly revenue and gross profit" loading="lazy" width="673" height="485" decoding="async"><span class="image-visit">VIEW CASE STUDY ↗</span></a>
             <div class="project-info"><div><span class="project-type">BUSINESS ANALYTICS · BUSINESS INTELLIGENCE</span><h3>Retail Sales &amp; Profitability Analytics</h3><p>Interactive dashboard exploring 2,400 simulated retail orders across four Ghanaian cities. Python, Pandas and vanilla JavaScript.</p><div class="retail-card-links"><a href="https://niidarkuemmanuel-hash.github.io/retail-intelligence-dashboard/" target="_blank" rel="noopener noreferrer">Live dashboard ↗</a><a href="https://github.com/niidarkuemmanuel-hash/retail-intelligence-dashboard" target="_blank" rel="noopener noreferrer">Source code ↗</a><a href="https://niidarkuemmanuel-hash.github.io/retail-intelligence-dashboard/reports/retail_business_report.pdf" target="_blank" rel="noopener noreferrer">Report ↗</a></div></div><a class="project-link" href="projects/dashboard.html" aria-label="Read Retail Intelligence case study">↗</a></div>
+          </article>
+          <article class="project-card feature-card feature-wide" data-category="analytics">
+            <a class="project-image project-image-landscape" href="projects/eda.html" aria-label="Read the Customer Shopping Behavior Analysis case study"><img src="images/shopping-eda-cover.webp" alt="Customer Shopping Behavior Analysis cover: 2,988 valid simulated transactions, 691 distinct shoppers and five product categories" loading="lazy" width="1024" height="768" decoding="async"><span class="image-visit">VIEW CASE STUDY ↗</span></a>
+            <div class="project-info"><div><span class="project-type">BUSINESS ANALYTICS · EXPLORATORY DATA ANALYSIS</span><h3>Customer Shopping Behavior Analysis</h3><p>Python case study exploring data quality, product performance, monthly sales and customer order values across 2,988 simulated transactions.</p><div class="retail-card-links"><a href="https://github.com/niidarkuemmanuel-hash/customer-shopping-eda" target="_blank" rel="noopener noreferrer">Source code ↗</a><a href="https://github.com/niidarkuemmanuel-hash/customer-shopping-eda/blob/main/notebooks/customer_shopping_eda.ipynb" target="_blank" rel="noopener noreferrer">Notebook ↗</a></div></div><a class="project-link" href="projects/eda.html" aria-label="Open Customer Shopping Behavior Analysis case study">↗</a></div>
           </article>
           <article class="project-card" data-category="design">
             <button class="project-image project-image-poster" type="button" data-lightbox="images/project4.jpg" data-title="Godly Dating" data-description="Event flyer design. Original artwork from the portfolio archive." aria-label="View Godly Dating flyer larger"><img src="images/project4.jpg" alt="Godly Dating event flyer design" loading="lazy" width="1500" height="1500" decoding="async"><span class="image-view">VIEW PROJECT ↗</span></button>
@@ -181,11 +194,38 @@
           </article>
           <article class="project-card project-card-note" data-category="analytics"><a class="concept-art analytics" href="projects/forecasting.html"><span class="concept-number">01 / ANALYTICS</span><span class="concept-title">Predictive analytics</span><span class="concept-status">Planned portfolio project ↗</span></a><div class="project-info"><div><span class="project-type">PLANNED PORTFOLIO PROJECT</span><h3>Predictive analytics</h3><p>Explore historical data and evaluate forecasting models. No results published yet.</p></div><a class="project-link" href="projects/forecasting.html" aria-label="Read about Predictive analytics">↗</a></div></article>
 
-          <article class="project-card project-card-note" data-category="analytics"><a class="concept-art analytics" href="projects/eda.html"><span class="concept-number">03 / ANALYTICS</span><span class="concept-title">Data cleaning &amp; exploration</span><span class="concept-status">Planned portfolio project ↗</span></a><div class="project-info"><div><span class="project-type">PLANNED PORTFOLIO PROJECT</span><h3>Data cleaning &amp; exploration</h3><p>Document data preparation, exploratory analysis and business insights. No results published yet.</p></div><a class="project-link" href="projects/eda.html" aria-label="Read about Data cleaning &amp; exploration">↗</a></div></article>
           <article class="project-card project-card-note" data-category="development"><a class="concept-art development" href="projects/mymomo.html"><span class="concept-number">04 / DEVELOPMENT</span><span class="concept-title">MyMoMo Manager</span><span class="concept-status">Personal project · in development ↗</span></a><div class="project-info"><div><span class="project-type">PERSONAL PROJECT · IN DEVELOPMENT</span><h3>MyMoMo Manager</h3><p>A private Android transaction-recording app concept for mobile money agents.</p></div><a class="project-link" href="projects/mymomo.html" aria-label="Read about MyMoMo Manager">↗</a></div></article>
           <article class="project-card project-card-note" data-category="development"><a class="concept-art development" href="projects/membership.html"><span class="concept-number">05 / DEVELOPMENT</span><span class="concept-title">Church membership system</span><span class="concept-status">Project concept ↗</span></a><div class="project-info"><div><span class="project-type">PROJECT CONCEPT</span><h3>Church membership system</h3><p>A proposed system for membership records, attendance and events.</p></div><a class="project-link" href="projects/membership.html" aria-label="Read about Church membership system">↗</a></div></article>
         </div>
         <p class="work-footnote">The residential investment study is credited to its academic team. Planned and in-development projects remain clearly labelled and are not presented as completed work.</p>
+      </div>
+    </section>
+
+    <section class="services-section section-space" id="services">
+      <div class="shell">
+        <div class="section-heading service-heading">
+          <div><p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> REND SOLUTIONS</p><h2 class="section-title">What I can <span>help with.</span></h2></div>
+          <p class="heading-note">Practical, carefully scoped services for individuals, organisations and small businesses. Let's discuss your needs before agreeing on deliverables and a quote.</p>
+        </div>
+        <div class="service-grid">
+          <details class="service-card" open>
+            <summary><span class="service-label">ANALYTICS</span><span class="service-title">Make sense of your data.</span><span class="service-symbol" aria-hidden="true"></span></summary>
+            <div class="service-content"><p>Turn suitable datasets into clearer reports and visual insights.</p><ul><li>Data cleaning and preparation</li><li>Exploratory data analysis</li><li>Dashboards and reporting visuals</li></ul><a class="service-cta" href="#contact" data-enquiry="Data analysis">Discuss an analytics project ↗</a></div>
+          </details>
+          <details class="service-card">
+            <summary><span class="service-label">DESIGN</span><span class="service-title">Make your message visible.</span><span class="service-symbol" aria-hidden="true"></span></summary>
+            <div class="service-content"><p>Thoughtful visual communication for brands, events and campaigns.</p><ul><li>Flyers and social media graphics</li><li>Logo concepts and branding elements</li><li>Presentation and document design</li></ul><a class="service-cta" href="#contact" data-enquiry="Graphic design">Discuss a design project ↗</a></div>
+          </details>
+          <details class="service-card">
+            <summary><span class="service-label">DEVELOPMENT</span><span class="service-title">Build a useful web presence.</span><span class="service-symbol" aria-hidden="true"></span></summary>
+            <div class="service-content"><p>Accessible, responsive front-end websites for a clear digital presence.</p><ul><li>Personal portfolio websites</li><li>Small business and service websites</li><li>Front-end improvements</li></ul><a class="service-cta" href="#contact" data-enquiry="Website development">Discuss a website project ↗</a></div>
+          </details>
+        </div>
+        <div class="service-process">
+          <div><h3>Understand.</h3><p>Define the problem, audience and scope.</p></div>
+          <div><h3>Create.</h3><p>Produce a first version and review it together.</p></div>
+          <div><h3>Refine.</h3><p>Agree on revisions and deliver the final work.</p></div>
+        </div>
       </div>
     </section>
 
@@ -207,6 +247,7 @@
             <p class="hidden-field" hidden><label>Do not fill this out: <input name="bot-field"></label></p>
             <label for="contact-name">Your name</label><input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Name" required>
             <label for="contact-email">Email address</label><input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            <label for="contact-service">Project type (optional)</label><select id="contact-service" name="service"><option value="">Select a service</option><option>Data analysis</option><option>Graphic design</option><option>Website development</option><option>Other / collaboration</option></select>
             <label for="contact-message">How can I help?</label><textarea id="contact-message" name="message" rows="4" placeholder="Tell me a little about your project..." required></textarea>
             <button class="button button-light" type="submit">Send enquiry <span aria-hidden="true">↗</span></button>
             <p class="form-note">This form is configured for Netlify Forms. It will receive submissions after the site is deployed on Netlify with form detection enabled.</p>

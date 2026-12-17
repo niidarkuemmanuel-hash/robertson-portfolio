@@ -1,4 +1,55 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Data cleaning &amp; exploration — Emmanuel Robertson</title><link rel="stylesheet" href="../css/style.css"><link rel="canonical" href="https://robertson-portfolio.netlify.app/projects/eda.html">
-<link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<meta name="robots" content="noindex,follow">
-</head><body><main class="shell section-space detail-page"><a class="text-link" href="../index.html#work">← Back to selected work</a><p class="eyebrow">PLANNED PORTFOLIO PROJECT</p><h1>Data cleaning &amp; exploration</h1><p>Document data preparation, exploratory analysis and business insights. No results published yet.</p><h2>Project status</h2><p>This page describes the intended scope. It is not a completed case study or evidence of measured results. Supporting materials will be added when available.</p><a class="button button-dark" href="../index.html#contact">Get in touch ↗</a></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Customer Shopping Behavior Analysis — Emmanuel Robertson</title>
+  <meta name="description" content="Exploratory data analysis of 2,988 simulated customer shopping transactions using Python, data cleaning, statistics and visualization.">
+  <link rel="canonical" href="https://robertson-portfolio.netlify.app/projects/eda.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <script defer src="../js/main.js"></script>
+</head>
+<body>
+<main class="shell section-space detail-page retail-case eda-case">
+  <a class="text-link" href="../index.html#work">← Back to selected work</a>
+  <p class="eyebrow">BUSINESS ANALYTICS · COMPLETED PRACTICE PROJECT</p>
+  <h1>Customer Shopping Behavior Analysis</h1>
+  <p class="case-lede">A reproducible exploratory data analysis project investigating product performance, shopping patterns and order values using simulated 2025 retail transactions in Ghana cedis (GHS).</p>
+  <div class="retail-actions">
+    <a class="button button-dark" href="https://github.com/niidarkuemmanuel-hash/customer-shopping-eda" target="_blank" rel="noopener noreferrer">Source code ↗</a>
+    <a class="button button-dark" href="https://github.com/niidarkuemmanuel-hash/customer-shopping-eda/blob/main/notebooks/customer_shopping_eda.ipynb" target="_blank" rel="noopener noreferrer">View notebook ↗</a>
+    <a class="button button-dark" href="https://github.com/niidarkuemmanuel-hash/customer-shopping-eda/blob/main/outputs/business-summary.md" target="_blank" rel="noopener noreferrer">Business summary ↗</a>
+  </div>
+  <h2>Business questions</h2>
+  <p>Which categories drive sales and purchase volume? How do monthly sales, order values and shopping channels differ? What should be investigated with real transaction records?</p>
+  <div class="retail-metrics">
+    <div><span>Valid transactions</span><strong>2,988</strong></div>
+    <div><span>Distinct observed shoppers</span><strong>691</strong></div>
+    <div><span>Simulated net sales</span><strong>GH₵492,969.57</strong></div>
+    <div><span>Mean net order value</span><strong>GH₵164.98</strong></div>
+    <div><span>Median net order value</span><strong>GH₵92.93</strong></div>
+    <div><span>Duplicates removed</span><strong>60</strong></div>
+  </div>
+  <h2>Approach and data quality</h2>
+  <p>Python and NumPy generate a deterministic fictional dataset. Pandas removes exact duplicates, validates identifiers, dates, prices and quantities, and calculates net sales as quantity × unit price × (1 − discount rate). Of 3,060 raw records, 60 duplicates and 12 invalid zero-quantity orders were removed; 44 valid orders with missing channels were retained as Unknown.</p>
+  <p>Matplotlib charts and a Jupyter Notebook document the analysis. All seven automated tests passed locally, the notebook ran end-to-end and the reported metrics were reproduced.</p>
+  <h2>Key findings</h2>
+  <ul>
+    <li><strong>Electronics</strong> contributes 41.35% of simulated net sales (GH₵203,825.87); groceries leads order volume with 963 transactions.</li>
+    <li><strong>December</strong> has the highest simulated monthly sales (GH₵59,199.01), partly due to the generator’s calendar weights.</li>
+    <li>Mean net order value is higher than the median, reflecting the right-skewed distribution of purchase amounts.</li>
+    <li>In-store accounts for 1,617 valid transactions and online for 1,327, with similar average net order values; 44 have an unknown channel.</li>
+  </ul>
+  <h2>Visual analysis</h2>
+  <figure><img src="../images/shopping-eda-category.webp" alt="Horizontal bar chart: Electronics leads simulated sales at about 203,826 GHS followed by Fashion, Home and Living, Groceries and Beauty." width="1248" height="604" loading="lazy" decoding="async"><figcaption>Net sales by category — simulated 2025 transactions.</figcaption></figure>
+  <figure><img src="../images/shopping-eda-monthly.webp" alt="Monthly net sales line chart showing the highest values in November and December." width="1248" height="604" loading="lazy" decoding="async"><figcaption>Monthly sales — the calendar weights were deliberately simulated.</figcaption></figure>
+  <figure><img src="../images/shopping-eda-distribution.webp" alt="Right-skewed order value histogram with median marked at 92.93 GHS." width="1248" height="604" loading="lazy" decoding="async"><figcaption>Distribution of net order value — mean and median provide complementary perspectives.</figcaption></figure>
+  <h2>Business follow-up</h2>
+  <p>For a real retailer, investigate category margin and inventory, compare calendar patterns across multiple years, validate channel capture and assess discount impact using a controlled study.</p>
+  <h2>Limitations and credit</h2>
+  <p class="case-note">AI-assisted portfolio demonstration prepared for Emmanuel Robertson. All records are synthetic; no real client, customer or retailer data is used. The analysis is descriptive, not causal, and excludes costs, tax and returns. The simulated findings should not be generalized to real retail performance.</p>
+  <a class="text-link" href="../index.html#work">← Back to portfolio</a>
+</main>
+</body>
+</html>

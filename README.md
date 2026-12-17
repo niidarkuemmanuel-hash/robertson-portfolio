@@ -2,11 +2,12 @@
 
 [Live portfolio](https://robertson-portfolio.netlify.app/) · Business Analytics, Graphic Design and Frontend Development.
 
-A responsive static portfolio using HTML, CSS and vanilla JavaScript. No build or npm installation is required.
+A responsive static portfolio using HTML, CSS and vanilla JavaScript, with a distinct ink-blue editorial design, featured case studies and a Rend Solutions service enquiry section. No build or npm installation is required. Subtle, dependency-free motion respects system reduced-motion preferences.
 
 ## Selected work
 - [Retail Intelligence](projects/dashboard.html): synthetic Ghanaian retail analytics.
 - [Global Residential Investment Analysis](projects/global-residential-investment.html): collaborative academic case study.
+- [Customer Shopping Behavior Analysis](projects/eda.html): completed Python EDA case study with simulated transactions.
 - Graphic design gallery, client website and explicitly labelled planned projects.
 - [Professional CV](documents/Emmanuel_Robertson_CV.pdf).
 
@@ -17,7 +18,7 @@ A responsive static portfolio using HTML, CSS and vanilla JavaScript. No build o
 From the repository root: `python3 -m http.server 8000`, then visit http://localhost:8000.
 
 ## Validation
-Run `python3 scripts/validate.py` and `node --check js/main.js`. Test filters, mobile navigation, image viewer, CV and project links manually.
+Run `python3 scripts/validate.py` and `node --check js/main.js`. Test filters, mobile navigation, image viewer, CV and project links manually. Verify scroll motion, reduced-motion mode, service accordions and the enquiry dropdown.
 
 ## Deployment
 The existing Netlify site can be deployed manually from the linked repository folder using `npx netlify-cli@17.38.1 deploy --dir=.` for a draft, then `npx netlify-cli@17.38.1 deploy --prod --dir=.` after review. Do not create a new site. Confirm the linked site before deployment. Netlify Forms detection must be enabled; test a real enquiry after deployment. Local previews cannot verify delivery.
