@@ -25,3 +25,6 @@ The existing Netlify site can be deployed manually from the linked repository fo
 
 ## Maintenance
 Keep a single root website; see [maintenance notes](docs/maintenance.md). Existing artwork and CV are preserved. No blanket redistribution licence is granted for client artwork or academic group material.
+
+## Optional analytics (Portfolio 3.1)
+The portfolio uses consent-gated Google Analytics on the seven content pages of the production hostname only. See [privacy notice](privacy.html) and [analytics maintenance and testing](docs/portfolio-3.1-analytics.md).

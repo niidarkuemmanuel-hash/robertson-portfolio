@@ -9,6 +9,7 @@
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/style.css">
   <script defer src="../js/main.js"></script>
+<link rel="stylesheet" href="../css/analytics.css">
 </head>
 <body>
 <main class="shell section-space detail-page retail-case eda-case">
@@ -51,5 +52,20 @@
   <p class="case-note">AI-assisted portfolio demonstration prepared for Emmanuel Robertson. All records are synthetic; no real client, customer or retailer data is used. The analysis is descriptive, not causal, and excludes costs, tax and returns. The simulated findings should not be generalized to real retail performance.</p>
   <a class="text-link" href="../index.html#work">← Back to portfolio</a>
 </main>
+
+<div class="analytics-footer">
+  <a href="../privacy.html">Privacy notice</a>
+  <button type="button" class="analytics-settings" data-analytics-settings hidden aria-controls="analytics-panel">Analytics preferences</button>
+  <span data-analytics-status aria-live="polite">Analytics not enabled</span>
+</div>
+<section id="analytics-panel" class="analytics-panel" data-analytics-panel hidden aria-labelledby="analytics-heading">
+  <h2 id="analytics-heading">Optional website analytics</h2>
+  <p>With your permission, Google Analytics helps me understand visits to this portfolio. You can decline and use the full website, or change your choice at any time. <a href="../privacy.html">Privacy notice</a>.</p>
+  <div class="analytics-actions">
+    <button type="button" data-analytics-decline>Decline analytics</button>
+    <button type="button" data-analytics-allow>Allow analytics</button>
+  </div>
+</section>
+<script src="../js/analytics.js" defer></script>
 </body>
 </html>

@@ -17,7 +17,7 @@ class Check(HTMLParser):
             if not v or u.scheme or u.netloc or not u.path: continue
             dest=self.file.parent / unquote(u.path)
             if not dest.exists(): errors.append(f'{self.file}: missing {v}')
-files=[root/'index.html', *sorted((root/'projects').glob('*.html'))]
+files=[root/'index.html', root/'privacy.html', *sorted((root/'projects').glob('*.html'))]
 for f in files: Check(f).feed(f.read_text(encoding='utf-8'))
 if errors: raise SystemExit('\n'.join(errors))
 print(f'PASS: {len(files)} HTML pages; local paths, duplicate IDs and image alt attributes')
