@@ -5,6 +5,7 @@
 A responsive static portfolio using HTML, CSS and vanilla JavaScript, with a distinct ink-blue editorial design, featured case studies and a Rend Solutions service enquiry section. No build or npm installation is required. Subtle, dependency-free motion respects system reduced-motion preferences.
 
 ## Selected work
+- [Customer Churn Prediction](projects/customer-churn-prediction.html): historical telecom classification, calibrated random forest, grouped independent evaluation, and [interactive dashboard](https://robertson-churn-intelligence.netlify.app/).
 - [Retail Intelligence](projects/dashboard.html): synthetic Ghanaian retail analytics.
 - [Global Residential Investment Analysis](projects/global-residential-investment.html): collaborative academic case study.
 - [Customer Shopping Behavior Analysis](projects/eda.html): completed Python EDA case study with simulated transactions.
@@ -27,4 +28,7 @@ The existing Netlify site can be deployed manually from the linked repository fo
 Keep a single root website; see [maintenance notes](docs/maintenance.md). Existing artwork and CV are preserved. No blanket redistribution licence is granted for client artwork or academic group material.
 
 ## Optional analytics (Portfolio 3.1)
-The portfolio uses consent-gated Google Analytics on the seven content pages of the production hostname only. See [privacy notice](privacy.html) and [analytics maintenance and testing](docs/portfolio-3.1-analytics.md).
+The portfolio uses consent-gated Google Analytics on the eight content pages of the production hostname only. See [privacy notice](privacy.html) and [analytics maintenance and testing](docs/portfolio-3.1-analytics.md).
+
+## Portfolio 3.2
+Adds the customer churn case study, responsive spotlight, optimized WebP assets, and a sitemap entry. Existing design work, original project pages and consent behavior are retained.
