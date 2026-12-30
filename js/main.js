@@ -144,3 +144,46 @@
     });
   });
 })();
+
+(() => {
+  const scene = document.querySelector('.scene');
+  if (!scene) return;
+  const art = scene.querySelector('.art img');
+  const colours = [['Cobalt',0],['Amber',165],['Orchid',65],['Jade',-77]];
+  let n = 0;
+  scene.querySelectorAll('.chooser button').forEach((button,i) => button.onclick = () => {
+    n = (n + (i ? 1 : -1) + colours.length) % colours.length;
+    const [name,hue] = colours[n];
+    art.style.filter = 'hue-rotate(' + hue + 'deg)';
+    art.alt = 'A looping sculpture of ribbed glass in ' + name.toLowerCase();
+    document.querySelector('#shade').textContent = '0' + (n+1) + ' / ' + name;
+  });
+  const clock = () => document.querySelector('#local').textContent = new Date().toISOString().slice(11,16) + ' GMT';
+  clock(); setInterval(clock,15000);
+  if(matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
+    scene.onpointermove = e => {
+      const r = scene.getBoundingClientRect();
+      art.style.transform = 'perspective(950px) rotateY('+ ((e.clientX-r.left)/r.width-.5)*21 +'deg) rotateX('+ (.5-(e.clientY-r.top)/r.height)*17 +'deg)';
+    };
+    scene.onpointerleave = () => art.style.transform = '';
+  }
+})();
+
+(() => {
+  const form = document.getElementById('enquiry');
+  if(!form || (location.protocol!=='file:' && !form.hasAttribute('data-preview'))) return;
+  const note=form.querySelector('.form-note');
+  const explain='Your email app will open with a draft. Review it and press Send there.';
+  note.setAttribute('role','status');
+  note.textContent=explain;
+  form.querySelector('[type=submit]').textContent='Open email draft ↗';
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    const data=new FormData(form);
+    if(data.get('bot-field'))return;
+    const subject=data.get('service') || 'Portfolio enquiry';
+    const body=data.get('message')+'\n\n'+data.get('name')+'\n'+data.get('email');
+    note.textContent='If your email app did not open, send your message to niidarkuemmanuel@gmail.com. Your text is still here.';
+    location.href='mailto:niidarkuemmanuel@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  });
+})();
